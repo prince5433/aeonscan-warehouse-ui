@@ -1,0 +1,43 @@
+name: Verify warehouse
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  integration:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: warehouse-ui
+      - uses: actions/checkout@v4
+        with:
+          repository: prince5433/aeonscan-warehouse-api
+          ref: 4257d1b70a177b4720914021a5f01837ee3288d9
+          path: warehouse-api
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20.20.2"
+          cache: npm
+          cache-dependency-path: warehouse-ui/package-lock.json
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: npm ci
+        working-directory: warehouse-ui
+      - run: npx playwright install --with-deps chromium
+        working-directory: warehouse-ui
+      - run: npm run verify
+        working-directory: warehouse-ui
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: playwright-results
+          path: warehouse-ui/test-results
+          if-no-files-found: ignore
