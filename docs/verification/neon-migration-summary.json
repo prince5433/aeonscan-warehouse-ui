@@ -1,0 +1,39 @@
+{
+  "status": "verified",
+  "sourceCountsAtImport": {
+    "warehouse.warehouse": 1,
+    "warehouse.location": 24,
+    "warehouse.pallet": 12,
+    "warehouse.dailyoccupancy": 7,
+    "warehouse.shuttle": 1,
+    "warehouse.user": 4,
+    "warehouse.operation": 4
+  },
+  "destinationCountsAtImport": {
+    "warehouse.warehouse": 1,
+    "warehouse.location": 24,
+    "warehouse.pallet": 12,
+    "warehouse.dailyoccupancy": 7,
+    "warehouse.shuttle": 1,
+    "warehouse.user": 4,
+    "warehouse.operation": 4
+  },
+  "recordDigestMatches": true,
+  "sourceUnchangedDuringCopy": true,
+  "activePalletsAtImport": 10,
+  "demoRolesVerified": [
+    "admin",
+    "auditor",
+    "technician"
+  ],
+  "clientTlsVerified": true,
+  "loginSessionsCopied": false,
+  "liveApiUsesNeon": true,
+  "cutoverProof": "A newly issued hosted API login session hash was found in the Neon database.",
+  "hostedPlaywright": {
+    "passed": 10,
+    "failed": 0,
+    "skipped": 0,
+    "flaky": 0
+  }
+}

@@ -1,6 +1,19 @@
 # Executed verification
 
-## Hosted HTTPS verification
+## Final hosted verification (Neon PostgreSQL)
+
+Executed on **28 November 2026 at 12:23 am IST** after switching the live API to Neon PostgreSQL 18. **10 passed, 0 failed, 0 skipped, 0 flaky** in **122.1 seconds** using the unchanged Chromium suite against the real public HTTPS UI/API.
+
+- Final full report: [neon-hosted-playwright-results.json](docs/verification/neon-hosted-playwright-results.json)
+- Migration/cutover summary: [neon-migration-summary.json](docs/verification/neon-migration-summary.json)
+
+The existing Playwright command ran with the hosted API/UI base URLs and all six hosted credential values supplied through environment variables. No local servers were started. Checkout paths in the committed report are normalized, and private credentials were checked and absent. All ten scenarios listed below passed again, including stock mutations, session revocation, cross-session refresh, mobile sizing and connection-error recovery.
+
+Before cutover, a private consistent source snapshot and canonical imported-record comparison verified preservation of warehouse stock, account password hashes and history. All three demo roles/passwords were checked on Neon. A fresh login through the public API then produced a session hash in Neon, independently confirming that the live service uses the new database. Old login sessions were not migrated. Public URLs and demo passwords did not change.
+
+Neon Free has no fixed expiry; free-tier compute/storage/network quotas and Render API sleep remain limitations. The candidate must keep the services available for at least 30 days after actual submission and monitor usage. Future availability, idle cold-start timing and quota exhaustion were not benchmarked.
+
+## Initial hosted verification (Render database, before migration)
 
 Executed on **27 November 2026 at 11:33 pm IST** against the real Render UI/API, using Chromium and privately supplied hosted credentials. **10 passed, 0 failed, 0 skipped, 0 flaky**, in **106.2 seconds**.
 
@@ -11,9 +24,11 @@ Executed on **27 November 2026 at 11:33 pm IST** against the real Render UI/API,
 
 The existing suite was executed with `node node_modules/@playwright/test/cli.js test` (the command behind `npm test`), `API_BASE_URL` / `UI_BASE_URL` pointing at the public HTTPS services, and all six hosted `EVAL_*` values supplied through environment variables. No local servers were started and no successful warehouse API responses were mocked. The same ten browser scenarios listed below passed. Test stock was unloaded again; disposable user access was deactivated and operation history retained.
 
-The deployed API URL, exact CORS origin and direct login route were separately checked. Hosted persistence uses Render PostgreSQL 18 in Oregon. Idle cold-start timing, future availability and quota exhaustion were not benchmarked; the free database expires on 27 December 2026.
+At this initial run, the deployed API URL, exact CORS origin and direct login route were separately checked, and persistence used Render PostgreSQL 18 in Oregon. The original database's 27 December 2026 expiry was subsequently removed from the active application by migrating to Neon Free. The historical report above remains unchanged. Idle cold-start timing, future availability and quota exhaustion were not benchmarked.
 
-Final local verification: **27 November 2026, 10:02 PM IST**. Command: `npm run verify`.
+## Local SQLite verification
+
+Recorded local verification: **27 November 2026, 10:02 PM IST**. Command: `npm run verify`.
 
 | Check | Actual outcome |
 | --- | --- |

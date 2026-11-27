@@ -19,7 +19,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: prince5433/aeonscan-warehouse-api
-          ref: e136fe701f6ef544b9b4d6045d4040696d83941a
+          ref: bb509f128d6952368b07c679434319490e45ff5e
           path: warehouse-api
       - uses: actions/setup-node@v4
         with:
