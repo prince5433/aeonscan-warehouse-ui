@@ -1,5 +1,18 @@
 # Executed verification
 
+## Hosted HTTPS verification
+
+Executed on **27 November 2026 at 11:33 pm IST** against the real Render UI/API, using Chromium and privately supplied hosted credentials. **10 passed, 0 failed, 0 skipped, 0 flaky**, in **106.2 seconds**.
+
+- UI: https://aeonscan-warehouse-ui.onrender.com
+- API: https://aeonscan-warehouse-api.onrender.com
+- Login: https://aeonscan-warehouse-ui.onrender.com/login
+- Complete recorded JSON report: [hosted-playwright-results.json](docs/verification/hosted-playwright-results.json) (checkout paths normalized; credentials checked and absent).
+
+The existing suite was executed with `node node_modules/@playwright/test/cli.js test` (the command behind `npm test`), `API_BASE_URL` / `UI_BASE_URL` pointing at the public HTTPS services, and all six hosted `EVAL_*` values supplied through environment variables. No local servers were started and no successful warehouse API responses were mocked. The same ten browser scenarios listed below passed. Test stock was unloaded again; disposable user access was deactivated and operation history retained.
+
+The deployed API URL, exact CORS origin and direct login route were separately checked. Hosted persistence uses Render PostgreSQL 18 in Oregon. Idle cold-start timing, future availability and quota exhaustion were not benchmarked; the free database expires on 27 December 2026.
+
 Final local verification: **27 November 2026, 10:02 PM IST**. Command: `npm run verify`.
 
 | Check | Actual outcome |
@@ -49,4 +62,4 @@ For the evaluator's already-running services, set `API_BASE_URL`, `UI_BASE_URL` 
 
 ## Remaining coverage gaps
 
-No hosted UI/API availability, PostgreSQL runtime, real hardware, exhaustive accessibility audit, other browser engine, production load or penetration-test result is claimed. Tests assume the seeded isolated warehouse and can create disposable inactive users/movement history; they are not intended for a production database. The ten-test pass is evidence for these scenarios only. GitHub Actions provides an additional fresh Linux environment run; its workflow result is linked from the repository's Actions tab.
+No real hardware, exhaustive accessibility audit, other browser engine, production load or penetration-test result is claimed. Hosted availability was checked at the test time above; future availability and idle wake-up latency are not guaranteed by this report. Tests assume the seeded isolated warehouse and can create disposable inactive users/movement history; they are not intended for a production database. The ten-test pass is evidence for these scenarios only. GitHub Actions provides an additional fresh Linux environment run; its workflow result is linked from the repository's Actions tab.

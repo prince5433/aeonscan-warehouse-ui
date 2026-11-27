@@ -1,6 +1,6 @@
 # AI assistance and verification
 
-This project was developed with OpenAI Codex assistance. The candidate requested planning first, then authorized implementation, testing, documentation and public GitHub repositories. The candidate preferred Node.js tooling where the assignment left a choice; the required Django REST Framework API was preserved. Hosting was explicitly deferred during development.
+This project was developed with OpenAI Codex assistance. The candidate requested planning first, then authorized implementation, testing, documentation and public GitHub repositories. The candidate preferred Node.js tooling where the assignment left a choice; the required Django REST Framework API was preserved. Hosting was initially deferred, then completed through the candidate's Render dashboard with step-by-step assistance.
 
 ## Actual workflow
 
@@ -9,6 +9,7 @@ This project was developed with OpenAI Codex assistance. The candidate requested
 - Consulted official Django transaction, DRF authentication, Vite configuration and Playwright reporter documentation. Consulted hosting documentation for planning only; no hosting result is implied.
 - Used local shell tooling for dependency installation, production builds, actual API/browser tests and GitHub CLI repository publication.
 - After implementation and verification, the candidate requested splitting the published snapshots into logical commits with consistent message prefixes. The history was regrouped and pushed in parts, with the original commits preserved in local backup branches and bundles. These grouped commits do not represent separate implementation sessions or separate test runs.
+- The candidate created the free PostgreSQL, Django web service and static UI through Render. Codex prepared a gitignored private environment file, verified the public API and detected missing hosted CORS/SPA routing settings. The candidate applied the CORS and rewrite changes. Codex then ran the existing Playwright suite against the actual HTTPS UI/API with the private hosted credentials, without starting local servers; outcomes are recorded in `TEST_RESULTS.md`.
 
 ## Concrete verification and corrections
 
@@ -24,4 +25,4 @@ This project was developed with OpenAI Codex assistance. The candidate requested
 
 No other person's completed assessment or application template was used. Third-party library attribution is in the README. The candidate must understand and be able to explain the submitted source, assumptions, security trade-offs and test limitations without AI assistance.
 
-Hosted service availability, production PostgreSQL execution, free-provider limits and public demo credentials remain unverified until deployment. Automated tests cover selected workflows and are not a substitute for understanding the code or a comprehensive security review. No unexecuted test is described as passing.
+Hosted availability is verified only at the recorded test times. Free-tier idle wake-up latency, future availability, quota exhaustion and database expiry are not controlled by the application. Automated tests cover selected workflows and are not a substitute for understanding the code or a comprehensive security review. No unexecuted test is described as passing. The hosted database expires on 27 December 2026 according to the provider dashboard.

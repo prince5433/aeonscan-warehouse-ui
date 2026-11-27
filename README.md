@@ -11,7 +11,12 @@ A working warehouse application for the IIT Bombay full-stack assessment. Inspec
 - **Executed checks:** [TEST_RESULTS.md](TEST_RESULTS.md)
 - **Submission checklist:** [SUBMISSION.md](SUBMISSION.md)
 
-**Hosted UI, API and login URLs: pending deployment.** Local implementation does not satisfy the hosted-demo deliverable until those services are published and verified. Hosting was deferred by the candidate during development.
+- **Hosted UI:** https://aeonscan-warehouse-ui.onrender.com
+- **Hosted API:** https://aeonscan-warehouse-api.onrender.com
+- **Browser login:** https://aeonscan-warehouse-ui.onrender.com/login
+- **API health:** https://aeonscan-warehouse-api.onrender.com/health/
+
+Hosted usernames: `demo_admin`, `demo_auditor`, `demo_technician`. Their three distinct hosted passwords are supplied privately in the submission form, not in this repository. Local generated credentials are separate.
 
 ## Stack and runtimes
 
@@ -109,11 +114,13 @@ npm run build
 
 Publish `dist/` to an HTTPS static host with an SPA fallback to `index.html`. Set `API_BASE_URL` to the hosted Django origin **before building**. Deploy Django separately on a Python-capable host with persistent PostgreSQL; configure its CORS allowlist with the exact UI origin. A Render blueprint is supplied in the API repository as optional deployment preparation. Do not use an ephemeral hosted SQLite file.
 
-Hosting must require no payment, payment card or custom domain. Provider eligibility/quotas must be checked at deployment time. No hosted availability or PostgreSQL test result is claimed by this local build.
+The UI is deployed as a free Render Static Site. Its build reads `API_BASE_URL=https://aeonscan-warehouse-api.onrender.com`; its `/*` → `/index.html` rule uses **Rewrite** so direct client routes and refresh work. The API CORS allowlist includes `https://aeonscan-warehouse-ui.onrender.com`. The Django API and separate PostgreSQL 18 database run in Oregon. Services use free plans and Render HTTPS domains; no paid hosting, payment card or custom domain is required by this setup. Hosted verification is recorded in `TEST_RESULTS.md`.
 
 ## Known limits
 
-Hosted services and hosted demo credentials are still pending. Historical seed rows are illustrative and are not a reconstruction of seeded pallet movements. No hardware integration, animation, shuttle status editing, inventory editing/relocation, email password reset or public signup is implemented. Authentication uses 8-hour opaque bearer sessions stored in tab session storage; see [DESIGN.md](DESIGN.md) for trade-offs. Free-tier cold starts and PostgreSQL behaviour need deployment verification. The test suite is designed for an isolated seeded evaluation environment, not a live warehouse with concurrent unrelated operators.
+Free Render web services sleep after 15 minutes of inactivity and may take about a minute to wake. The UI shows an API connection error if a request times out; retry after the service wakes. Workspace quotas are shared with other services. The free hosted PostgreSQL instance expires on **27 December 2026**; it is not permanent hosting. Keep the demo available through **15 December 2026** where the free provider permits, without buying an upgrade. Hosted tests run against active services; idle wake-up timing was not benchmarked.
+
+Historical seed rows are illustrative and are not a reconstruction of seeded pallet movements. No hardware integration, animation, shuttle status editing, inventory editing/relocation, email password reset or public signup is implemented. Authentication uses 8-hour opaque bearer sessions stored in tab session storage; see [DESIGN.md](DESIGN.md) for trade-offs. The test suite is designed for an isolated seeded evaluation environment, not a live warehouse with concurrent unrelated operators. Its disposable user accounts are deactivated after testing; movement history is retained.
 
 ## Attribution
 
